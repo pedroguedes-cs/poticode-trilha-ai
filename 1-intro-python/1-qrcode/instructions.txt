@@ -1,0 +1,15 @@
+QR CODE - INSTALANDO A BIBLIOTECA
+=================================
+
+Com o venv ATIVO (veja 0-config/setup.txt):
+
+    pip install "qrcode[pil]"
+
+Com uv (veja 0-config/setup-uv.txt):
+
+    uv add "qrcode[pil]"
+
+
+No seu arquivo .py:
+
+    import qrcode

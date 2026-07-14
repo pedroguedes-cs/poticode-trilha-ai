@@ -1,0 +1,81 @@
+SETUP PYTHON - PASSO A PASSO
+============================
+
+1) INSTALAR O PYTHON
+   Windows: baixe em python.org/downloads
+            MARQUE a caixa "Add python.exe to PATH" antes de clicar em Install.
+   macOS:   brew install python
+   Linux:   sudo apt install python3 python3-pip python3-venv
+
+2) CONFERIR SE INSTALOU
+   python --version      (se der erro, tente: python3 --version)
+   Esperado: Python 3.10 ou maior.
+
+3) INSTALAR O VS CODE
+   code.visualstudio.com
+   Abra o VS Code -> aba Extensions -> instale a extensão "Python" (Microsoft).
+
+4) ABRIR A PASTA DA AULA
+   No VS Code: File -> Open Folder -> selecione a pasta do projeto.
+
+5) CRIAR O AMBIENTE VIRTUAL (venv)
+   O venv isola as bibliotecas deste projeto das do resto do computador.
+
+   python -m venv .venv
+
+6) ATIVAR O AMBIENTE VIRTUAL
+   Windows (PowerShell): .venv\Scripts\Activate.ps1
+   macOS / Linux:        source .venv/bin/activate
+
+   Deu certo quando aparece (.venv) no início da linha do terminal.
+   ATENÇÃO: precisa ativar toda vez que abrir o terminal de novo.
+
+7) INSTALAR AS DEPENDÊNCIAS
+   Regra de ouro: o venv (passo 6) tem que estar ATIVO antes de qualquer pip.
+
+   a) O projeto JÁ tem um requirements.txt?
+      Instale tudo de uma vez:
+
+      pip install -r requirements.txt
+
+   b) Precisa de uma biblioteca nova? (ex: requests)
+      Instale e depois SALVE no requirements.txt:
+
+      pip install requests
+      pip freeze > requirements.txt
+
+      O freeze escreve no arquivo tudo que está instalado no venv, com as
+      versões. É assim que o colega do lado consegue rodar o seu projeto:
+      ele só precisa do requirements.txt e do passo 7a.
+
+   c) Conferir o que está instalado:
+
+      pip list
+
+   IMPORTANTE: o requirements.txt vai pro git. A pasta .venv NÃO vai.
+   Crie um arquivo .gitignore com a linha:  .venv/
+
+8) RODAR UM ARQUIVO
+   python nome_do_arquivo.py
+
+   Exemplo: python main.py
+
+
+PROBLEMAS COMUNS
+----------------
+"python não é reconhecido" (Windows)
+   -> Você esqueceu de marcar "Add to PATH". Reinstale marcando a caixa.
+
+"ModuleNotFoundError"
+   -> O venv não está ativado, ou faltou o pip install. Volte aos passos 6 e 7.
+
+PowerShell bloqueia o Activate.ps1 (Windows)
+   -> Rode: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+      Responda S/Y e tente ativar de novo.
+
+
+E DEPOIS?
+---------
+Quando estes passos já estiverem no automático, abra o setup-uv.txt.
+Lá você faz tudo isso com uma ferramenta só (uv), bem mais rápido.
+Mas entenda o venv aqui primeiro: o uv usa exatamente o mesmo conceito.

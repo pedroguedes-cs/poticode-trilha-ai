@@ -1,0 +1,16 @@
+# Chaves de API - NUNCA suba isso pro git
+.env
+
+# Ambiente virtual (cada um cria o seu com o setup.txt)
+.venv/
+venv/
+
+# Arquivos que o Python gera sozinho
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Imagens geradas pelo projeto do QR Code
+*.png

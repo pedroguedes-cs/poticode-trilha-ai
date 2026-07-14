@@ -1,0 +1,77 @@
+SETUP COM UV - O JEITO RÁPIDO
+=============================
+
+Leia o setup.txt ANTES deste arquivo.
+Lá você aprendeu o que é um venv e o que o pip faz. Aqui você aprende a
+fazer a mesma coisa com um comando só.
+
+O uv é uma ferramenta única que substitui python -m venv + pip + pip freeze.
+Não é mágica nova: é o mesmo venv e o mesmo requirements, só que mais rápido.
+
+
+1) INSTALAR O UV
+   Windows (PowerShell):
+     powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+   macOS / Linux:
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+
+   Feche e abra o terminal depois de instalar.
+
+2) CONFERIR SE INSTALOU
+   uv --version
+
+3) CRIAR O PROJETO
+   uv init nome-do-projeto
+   cd nome-do-projeto
+
+   Isso já cria a pasta, o pyproject.toml (a lista de dependências)
+   e um main.py de exemplo.
+
+   Já tem uma pasta e quer só o ambiente? Use:  uv venv
+
+4) INSTALAR UMA BIBLIOTECA
+   uv add requests
+
+   O uv cria o venv sozinho na primeira vez, instala a biblioteca E já
+   anota ela no pyproject.toml. Não precisa de pip freeze.
+
+   Remover:  uv remove requests
+
+5) RODAR O CÓDIGO
+   uv run main.py
+
+   Repare: você NÃO precisa ativar o venv. O uv run já roda dentro dele.
+
+6) CLONOU O PROJETO DE OUTRA PESSOA?
+   uv sync
+
+   Lê o pyproject.toml e monta o ambiente idêntico ao do colega.
+
+
+DE PIP PARA UV - TABELA DE TRADUÇÃO
+-----------------------------------
+  pip / venv (setup.txt)              uv (aqui)
+  ------------------------------      ------------------------
+  python -m venv .venv                uv venv
+  source .venv/bin/activate           (não precisa)
+  pip install requests                uv add requests
+  pip freeze > requirements.txt       (automático no uv add)
+  pip install -r requirements.txt     uv sync
+  python main.py                      uv run main.py
+
+
+O QUE VAI PRO GIT
+-----------------
+  VAI:     pyproject.toml  e  uv.lock
+  NÃO VAI: a pasta .venv   (deixe .venv/ no .gitignore)
+
+
+PROBLEMAS COMUNS
+----------------
+"uv: command not found" logo após instalar
+   -> Feche e abra o terminal. O PATH só atualiza em terminal novo.
+
+Misturou pip com uv e quebrou tudo
+   -> Apague a pasta .venv e rode: uv sync
+      Escolha UM dos dois por projeto. Não use os dois ao mesmo tempo.

@@ -1,0 +1,9 @@
+TYPE RACER
+==========
+
+No seu arquivo .py:
+
+    import time
+
+
+Não precisa instalar nada: o time já vem com o Python.

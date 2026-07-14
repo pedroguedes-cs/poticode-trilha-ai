@@ -1,0 +1,30 @@
+OBJETIVO
+========
+Uma lista de tarefas no terminal: adicionar, listar, concluir e remover.
+O programa fica rodando em loop até o usuário escolher sair.
+
+
+COMO DEVE FICAR
+---------------
+
+    $ python main.py
+
+    === MINHAS TAREFAS ===
+    1. [ ] estudar python
+    2. [x] tomar café
+
+    [a] adicionar  [c] concluir  [r] remover  [s] sair
+    Escolha: a
+
+    Nova tarefa: fazer o qrcode
+
+    === MINHAS TAREFAS ===
+    1. [ ] estudar python
+    2. [x] tomar café
+    3. [ ] fazer o qrcode
+
+    [a] adicionar  [c] concluir  [r] remover  [s] sair
+    Escolha: s
+
+    Até mais!
+

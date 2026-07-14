@@ -1,0 +1,70 @@
+CHATBOT COM GEMINI
+==================
+
+1) INSTALAR
+
+   Com pip (venv ATIVO):
+
+       pip install google-genai python-dotenv
+
+   Com uv:
+
+       uv add google-genai python-dotenv
+
+
+2) NO SEU ARQUIVO .py
+
+       import os
+       from dotenv import load_dotenv
+       from google import genai
+
+   ATENÇÃO: o pacote que você INSTALA se chama google-genai (com hífen),
+   mas o que você IMPORTA é google (from google import genai).
+   Nem sempre o nome é igual. É normal.
+
+
+3) A CHAVE DA API
+
+   Pegue a sua em:  aistudio.google.com/apikey
+
+   Crie um arquivo chamado .env na pasta do projeto, com uma linha:
+
+       GEMINI_API_KEY=cole_sua_chave_aqui
+
+   No .py, carregue a chave:
+
+       load_dotenv()
+       chave = os.getenv("GEMINI_API_KEY")
+
+   NUNCA escreva a chave direto no código, e NUNCA suba o .env pro git.
+   Coloque .env no seu .gitignore. Chave vazada é chave roubada.
+
+
+4) CONECTANDO
+
+       client = genai.Client(api_key=chave)
+
+
+5) CRIANDO O CHAT
+
+       chat = client.chats.create(
+           model="gemini-2.5-flash",
+           config={
+               "system_instruction": "Você é um tutor de Python. Responda curto.",
+               "temperature": 0.7,
+           },
+       )
+
+   system_instruction  a personalidade do bot: a regra que ele segue em toda
+                       resposta. Mude e o bot vira outro.
+   temperature         0.0 = previsível.  1.0 = criativo.  (vai até 2)
+
+   O chats.create guarda o histórico sozinho. É isso que faz o bot lembrar.
+
+
+6) MANDANDO MENSAGEM
+
+       resposta = chat.send_message("Qual a capital do RN?")
+       print(resposta.text)
+
+   O texto está em .text  -  não esqueça dele.

@@ -1,0 +1,21 @@
+OBJETIVO
+========
+Mostrar uma frase, cronometrar quanto o usuário demora pra digitar ela
+e calcular a velocidade em palavras por minuto (PPM).
+
+
+COMO DEVE FICAR
+---------------
+
+    $ python main.py
+
+    Digite a frase abaixo o mais rápido que conseguir.
+    Aperte ENTER pra começar.
+
+    > o rato roeu a roupa do rei de roma
+    o rato roeu a roupa do rei de roma
+
+    Tempo:      8.4 segundos
+    Precisão:   100%
+    Velocidade: 57 PPM
+

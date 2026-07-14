@@ -1,0 +1,20 @@
+OBJETIVO
+========
+Perguntar um link ao usuário e gerar um arquivo de imagem com o QR Code dele.
+
+
+COMO DEVE FICAR
+---------------
+
+    $ python main.py
+
+    Digite o link do site: https://poticode.com.br
+    Digite o nome do arquivo: poticode
+
+    QR Code gerado! Salvo em: poticode.png
+
+
+DEPOIS
+------
+Abra o poticode.png e aponte a câmera do celular.
+Se abrir o site, você conseguiu.

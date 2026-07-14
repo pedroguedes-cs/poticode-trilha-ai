@@ -1,0 +1,27 @@
+OBJETIVO
+========
+Conversar com o Gemini pelo terminal, em loop, até o usuário digitar "sair".
+
+
+COMO DEVE FICAR
+---------------
+
+    $ python main.py
+
+    Chatbot ligado! (digite 'sair' pra encerrar)
+
+    Você: qual a capital do Rio Grande do Norte?
+    Bot:  A capital do Rio Grande do Norte é Natal.
+
+    Você: e quantos habitantes ela tem?
+    Bot:  Natal tem cerca de 750 mil habitantes.
+
+    Você: sair
+    Bot:  Até mais!
+
+
+O PULO DO GATO
+--------------
+Repare na 2ª pergunta: o usuário disse "ela", e o bot entendeu.
+Isso só funciona se o bot LEMBRAR do que já foi dito.
+Ou seja: guarde o histórico da conversa e mande junto a cada pergunta.
